@@ -28,17 +28,15 @@ music 桶绑了公开 CDN（music.webkubor.online）—— 整桶公网可读。
 
 ## 凭证
 
-CF_API_TOKEN 环境变量优先，否则 `cs kyvault get secret://cloudflare/api-token`。
-上传走 Cloudflare API PUT（cs 内部同款通道），见 scripts/sync_r2.py。
+通过 CF_API_TOKEN 环境变量提供上传凭据。
+上传走 Cloudflare API PUT，见 scripts/sync_r2.py。
 """
 
 from __future__ import annotations
 
 import json
 import os
-import shutil
 import sqlite3
-import subprocess
 import sys
 import tempfile
 import urllib.request
@@ -79,33 +77,11 @@ VAULT_REPOS = [
 ]
 
 
-def _cs_binary() -> str:
-    """找 cs 可执行文件。
-
-    2026-11-19：原来写死 dev/gitlab/webkubor/CortexOS，而本机在 dev/cs/CortexOS ——
-    定时任务一跑就 FileNotFoundError。按顺序探测，找不到就明说。
-    """
-    hit = shutil.which("cs")
-    if hit:
-        return hit
-    candidates = [Path.home() / "dev" / "cs" / "CortexOS" / "bin" / "cs",
-                  Path.home() / "dev" / "gitlab" / "webkubor" / "CortexOS" / "bin" / "cs"]
-    root = os.environ.get("CORTEXOS_ROOT")
-    if root:
-        candidates.insert(0, Path(root) / "bin" / "cs")
-    for cand in candidates:
-        if cand.is_file():
-            return str(cand)
-    raise RuntimeError("找不到 cs：设置 CF_API_TOKEN 环境变量，或设 CORTEXOS_ROOT 指向 CortexOS 目录")
-
-
 def api_token() -> str:
-    env = os.environ.get("CF_API_TOKEN")
-    if env:
-        return env.strip()
-    out = subprocess.run([_cs_binary(), "kyvault", "get", "secret://cloudflare/api-token"],
-                         capture_output=True, text=True, check=True)
-    return out.stdout.strip().splitlines()[-1].strip()
+    token = os.environ.get("CF_API_TOKEN", "").strip()
+    if not token:
+        raise SystemExit("请设置 CF_API_TOKEN，或使用 --dry-run 预览。")
+    return token
 
 
 def api(method: str, path: str, token: str, data: bytes | None = None,

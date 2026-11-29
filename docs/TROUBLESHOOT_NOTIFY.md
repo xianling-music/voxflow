@@ -83,12 +83,7 @@ print('webhook:', ok, err)
 
 ## 凭据从哪来
 
-**一律查 `cs kyvault`，不要问人、更不要让人把密钥贴进对话。**
-
-```bash
-cs kyvault list | grep -i feishu          # 看有哪些（只出元信息）
-cs kyvault run --env T=secret://feishu/xxx -- <命令>   # 首选：注入子进程，不落盘
-```
+通过本地凭据管理器向子进程注入所需环境变量。
 
 飞书相关的键已经很全：各群 webhook、各应用的 app-id / app-secret。
 `lark-cli` 是例外 —— 它的授权存在自己的 auth 里，**不需要 kyvault**。

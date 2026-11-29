@@ -32,11 +32,10 @@
 
 ## 凭证
 
-- `CF_API_TOKEN` 环境变量优先；否则调 `cs kyvault get secret://cloudflare/api-token`
+- 通过 `CF_API_TOKEN` 环境变量提供上传凭据。
 - `CF_ACCOUNT_ID` 环境变量优先；默认 webkubor 主账号
-- 走 Cloudflare API 的 PUT（cs 内部同款通道），不用 S3 SigV4。
-  桶名 `music`，公开域名 music.webkubor.online —— 见
-  CortexOS/docs/rules/r2-assets.md（R2 位置与分类的唯一真源）。
+- 走 Cloudflare API 的 PUT，不用 S3 SigV4。
+  桶名 `music`，公开域名 music.webkubor.online。
 """
 
 from __future__ import annotations
@@ -44,7 +43,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import subprocess
 import sys
 import time
 import urllib.error
@@ -71,16 +69,9 @@ CONTENT_TYPES = {
 
 
 def api_token() -> str:
-    """CF_API_TOKEN 环境变量优先，否则从 kyvault 取（取最后一行，排除多余输出）。"""
-    env = os.environ.get("CF_API_TOKEN")
-    if env:
-        return env.strip()
-    cs = os.environ.get("CORTEXOS_ROOT", str(Path.home() / "dev/gitlab/webkubor/CortexOS")) + "/bin/cs"
-    out = subprocess.run([cs, "kyvault", "get", "secret://cloudflare/api-token"],
-                         capture_output=True, text=True, check=True)
-    token = out.stdout.strip().splitlines()[-1].strip()
+    token = os.environ.get("CF_API_TOKEN", "").strip()
     if not token:
-        raise SystemExit("✗ 拿不到 CF API Token（kyvault 输出为空）")
+        raise SystemExit("请设置 CF_API_TOKEN，或使用 --dry-run 预览。")
     return token
 
 
