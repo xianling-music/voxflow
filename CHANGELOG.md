@@ -13,7 +13,7 @@
 
 **改动**：
 - `ensure_bucket()`：桶不存在就自动建（APAC），已存在则跳过
-- `cs` 路径自动探测（原来写死 `dev/gitlab/...`，本机在 `dev/cs/...`，定时任务必炸）
+- 修复定时备份在不同检出目录下查找凭据的问题。
 - **定时任务落地**：`~/Library/LaunchAgents/com.voxflow.backup-ledger.plist`
   （launchd 每天 08:30，休眠唤醒补跑；这台机器 crontab 注释明确记录过
   cron 休眠不跑、唤醒不补跑，之前因此全部清理过，不能再走 cron）

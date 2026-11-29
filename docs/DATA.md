@@ -136,9 +136,7 @@ location 是 R2 key 前缀。`--dry-run` 只看不传，`--public` 额外镜像
 `public/<slug>.<ext>` 对外播放版（默认不传 —— 母带目录是备份真源，
 public 需要时从母带重建即可）。
 
-凭证走 `cs kyvault get secret://cloudflare/api-token`（或 `CF_API_TOKEN`
-环境变量），桶 `music`、公开域名 music.webkubor.online —— R2 的位置和分类
-以 CortexOS 的 `cs resource policy` 为真源（r2 是当前主力，picx 已冻结新增）。
+通过环境变量 `CF_API_TOKEN` 提供凭证，音频存入 `music` 桶，通过 music.webkubor.online 访问。
 
 **台账本身（voxflow.db / configs）还没进 R2**，见 docs/TODO.md #4。
 

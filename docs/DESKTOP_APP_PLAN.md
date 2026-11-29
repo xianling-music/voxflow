@@ -84,7 +84,7 @@ Electron 再塞一个 Chromium 进来，只会让人搞不清「到底登在哪�
 |---|---|---|
 | `web/app.py` | `SUNO_BIN = ~/.cargo/bin/suno` 写死 Unix 路径 | ✅ **整个 CLI 依赖已删除**，改直连 HTTP（`core/suno_api.py`） |
 | `web/app.py` | `lsof` 只有 Unix 有（清残留的验证码 Chrome） | ✅ 随 `_clear_stale_solver` 一并删除 —— 直连之后没有要清的子进程 |
-| `run.sh` | 用 `cs kyvault` 注密钥 —— 那是作者的私人工具 | ✅ 已改应用授权（`voice museav login`），脚本里不再有密钥 |
+| `run.sh` | 本机注入凭据 | ✅ 已改应用授权（`voice museav login`），脚本里不再有密钥 |
 | `core/paths.py` | `~/.voxflow` 在 Windows 上不是标准位置 | ✅ Windows 走 `%LOCALAPPDATA%\VoxFlow`，`VOXFLOW_HOME` 仍可覆盖 |
 | `cli/commands/voice.py` | `afplay` 是 macOS 专属播放命令 | ✅ 按平台分支（afplay / start / xdg-open），播不出来不算失败 |
 | `run.sh` | 启动前检查只有 bash 有，Windows 拿不到 | ✅ 搬进 `voice web`（三平台共用），补 `run.ps1` |
