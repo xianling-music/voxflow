@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "voxflow"
 version = "0.11.0"
-description = "VoxFlow 声流 — 从 AI 声音到 AI 音乐再到自动发布的一条流水线：本地克隆音色 → Suno 出歌 → 整理物料上架各平台。"
+description = "VoxFlow 声流 — 本地 AI 音频工作台：克隆音色、文字设计音色、多角色剧本演播，全部在本机运行，音频不上传。"
 readme = "README.md"
 requires-python = ">=3.10"
 classifiers = [

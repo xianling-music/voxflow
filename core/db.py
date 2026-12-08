@@ -30,7 +30,7 @@
 ## 发行数据不在这里
 
 2026-10-10 拆分：发行（上架台账、专辑、平台账号、状态流转）整体迁到独立仓
-[suno-publisher](https://github.com/webkubor/suno-publisher)，它有自己
+[仙灵music](https://music.museav.top/)，它有自己
 的库（`~/.suno-publisher/suno-publisher.db`）和五张表。本仓只管生成。
 
 为什么不共用一个库：`connect()` 每次开新连接、不用全局单例，设计前提是

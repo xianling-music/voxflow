@@ -1,6 +1,6 @@
 # VoxFlow
 
-A local-first Chinese TTS workstation for creators, AI, and agents. It combines voice cloning, text-guided voice design, multi-speaker dialogue synthesis, Suno music workflows, and release-material packaging in one workspace.
+A local-first Chinese TTS workstation for creators, AI, and agents. It combines voice cloning, text-guided voice design, and multi-speaker dialogue synthesis in one workspace.
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/voxflow/mark-v3-dark.svg"><img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/voxflow/mark-v3.svg" width="160" alt="VoxFlow logo"/></picture>

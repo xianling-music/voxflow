@@ -1903,7 +1903,7 @@ if __name__ == "__main__":
 #
 # 消费方在音乐平台的发布页里跑，要两样东西：元数据（填表）和文件（上传）。
 # 两者都只在 127.0.0.1 上流转，不出本机 —— 延续 VoxFlow「音频不出本机」的口径。
-# 消费方仓库：https://github.com/webkubor/suno-publisher
+# 消费方仓库：https://gitlab.com/xianling-music/xianling-music
 #
 # 响应里的 clip_id / audio_sha256 是**关联键**，别当噪音删：发行台账在
 # suno-publisher 的独立 sqlite 里，跨库没有外键，只能靠这两个字段认领作品。
@@ -2061,7 +2061,7 @@ def catalog_asset(track_id: str, kind: str):
 #
 # 消费方在音乐平台的发布页里跑，要两样东西：元数据（填表）和文件（上传）。
 # 两者都只在 127.0.0.1 上流转，不出本机 —— 延续 VoxFlow「音频不出本机」的口径。
-# 消费方仓库：https://github.com/webkubor/suno-publisher
+# 消费方仓库：https://gitlab.com/xianling-music/xianling-music
 #
 # 响应里的 clip_id / audio_sha256 是**关联键**，别当噪音删：发行台账拆去了
 # suno-publisher 的独立 sqlite，跨库没有外键，只能靠这两个字段认领作品。

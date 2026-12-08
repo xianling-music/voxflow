@@ -214,7 +214,7 @@ voxflow/
 
 </details>
 
-> AI 音乐生成与全网发行已拆到独立项目 [suno-publisher](https://github.com/webkubor/suno-publisher)，本仓只做声音。
+> AI 音乐生成与全网发行已拆到独立项目 [仙灵music](https://music.museav.top/)，本仓只做声音。
 
 ## 开源协议
 

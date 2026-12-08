@@ -237,7 +237,7 @@ VoxFlow includes a high-contrast, clean dark modern audio creation interface:
 - **Cost & health** — generation cost, usage, service health and runtime logs in one place (see next section)
 
 > Distribution (Qishui / QQ / NetEase uploads, albums, platform accounts) moved to
-> [suno-publisher](https://github.com/webkubor/suno-publisher) on 2026-10-10; this repository no longer ships a distribution UI.
+> [xianling-music / 仙灵music](https://music.museav.top/) on 2026-10-10; this repository no longer ships a distribution UI.
 
 ---
 
@@ -263,7 +263,7 @@ curl -s localhost:8866/api/metrics | jq .routes    # per-endpoint volume, error 
 ## 🎵 Music generation & distribution now live separately
 
 VoxFlow is now a **pure voice workbench** (local TTS, voice design, voice cloning, script performance). All **AI music generation (Suno)** and **distribution (Qishui / NetEase / Tencent uploads and revenue ledger)** moved to
-👉 **[suno-publisher](https://github.com/webkubor/suno-publisher)** — its own repository, database and automation. This repository contains no music-generation logic.
+👉 **[xianling-music / 仙灵music](https://music.museav.top/)** — its own repository, database and automation. This repository contains no music-generation logic.
 
 ---
 

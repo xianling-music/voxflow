@@ -5,7 +5,7 @@
 
 **本模块只管生成侧**：一首歌从草稿到出歌、选定。发行（发到哪个平台、审核状态、
 上架台账、专辑、平台账号）整体迁到了独立仓
-[suno-publisher](https://github.com/webkubor/suno-publisher) —— 那边有自己的
+[仙灵music](https://music.museav.top/) —— 那边有自己的
 sqlite 和 releases / listings / albums / platform_accounts / publish_events 五张表。
 
 所以这里**不再有** platform 概念：没有 `PLATFORMS`、没有 `track_platforms`
@@ -204,7 +204,8 @@ def upsert(track_id: str, **fields: Any) -> dict[str, Any]:
 #
 # 这些函数原本在 voxflow 里管「把曲库的歌发到音乐平台」：发行身份锁定、
 # 上架状态流转、专辑与平台账号台账、备料检查、事件流。全部搬到了
-# github.com/webkubor/suno-publisher，连同四张表（track_platforms /
+# gitlab.com/xianling-music/xianling-music（线上工作台 https://music.museav.top/ ），
+# 连同四张表（track_platforms /
 # albums / platform_accounts / publish_events）和那份平台发行知识。
 #
 # 为什么搬：voxflow 的定位收敛为「纯 AI 音频生成工具」（语音克隆 / 音色设计 /
