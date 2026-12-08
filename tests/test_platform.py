@@ -20,12 +20,17 @@ def test_data_dir_per_platform():
     import core.paths as paths
 
     # 当前平台（Mac/Linux）：必须是 ~/.voxflow，不能因为改动被挪走 ——
-    # 已有用户的 8.4 G 模型和作品库都在那儿
+    # 已有用户的 8.4 G 模型和作品库都在那儿。
+    # 先摘掉兄弟测试模块在导入期设置的 VOXFLOW_HOME 并重载：
+    # 全量跑时谁先 import core.paths 谁定 DATA_DIR，直接断言会依赖执行顺序。
+    old_home = os.environ.pop("VOXFLOW_HOME", None)
+    importlib.reload(paths)
     if not paths.IS_WINDOWS:
         assert paths.DATA_DIR == Path.home() / ".voxflow", paths.DATA_DIR
 
     # 模拟 Windows：LOCALAPPDATA 有值就必须落在它下面
-    old_platform, old_local, old_home = sys.platform, os.environ.get("LOCALAPPDATA"), os.environ.get("VOXFLOW_HOME")
+    old_platform, old_local = sys.platform, os.environ.get("LOCALAPPDATA")
+    # old_home 已在上面摘除时保存，这里不能再从环境重读（此时已被 pop）
     try:
         os.environ.pop("VOXFLOW_HOME", None)
         os.environ["LOCALAPPDATA"] = r"C:\Users\tester\AppData\Local"

@@ -38,7 +38,7 @@ _TMP = tempfile.mkdtemp(prefix="voxflow_test_")
 os.environ["VOXFLOW_HOME"] = _TMP
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from core import db, obs  # noqa: E402
+from core import db, obs, paths  # noqa: E402
 
 PASSED: list[str] = []
 
@@ -58,7 +58,9 @@ def _reset() -> None:
 
 def _write_pricing(suno_rate: float) -> None:
     """写一份测试用单价表到数据目录（find_config 优先读它）。"""
-    cfg = Path(_TMP) / "configs"
+    # 写 obs 实际读取的路径：core.paths 在导入期已定死 CONFIG_DIR，
+    # 全量跑时先导入的兄弟测试模块决定 DATA_DIR，写 _TMP 会错位。
+    cfg = paths.CONFIG_DIR
     cfg.mkdir(parents=True, exist_ok=True)
     (cfg / "pricing.json").write_text(json.dumps({
         "currency": "CNY",
